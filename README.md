@@ -39,3 +39,10 @@ part of the word framing and the escape syntax respectively.
 when the input contains a non-ASCII character. This matches what a mail user
 agent does: plain ASCII headers stay greppable, and RFC 2047 is invoked only
 when it has to be.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
